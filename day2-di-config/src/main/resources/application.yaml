@@ -1,6 +1,8 @@
 spring:
   application:
     name: note
+  profiles:
+    active: dev
 
 note:
   repository:

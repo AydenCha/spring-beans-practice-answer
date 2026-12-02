@@ -7,10 +7,14 @@ import java.time.Clock;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.UUID;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 @Service
 public class BasicNoteService implements NoteService {
+
+    private static final Logger log = LoggerFactory.getLogger(BasicNoteService.class);
 
     private final NoteRepository noteRepository;
     private final Clock clock;
@@ -23,7 +27,11 @@ public class BasicNoteService implements NoteService {
 
     @Override
     public Note create(String title, String content) {
-        return noteRepository.save(new Note(title, content, clock.millis()));
+        // {} 자리에 뒤의 값이 들어갑니다.
+        log.debug("노트 저장을 시작합니다. 제목: {}", title);
+        Note note = noteRepository.save(new Note(title, content, clock.millis()));
+        log.info("노트를 저장했습니다. {}", note);
+        return note;
     }
 
     @Override
