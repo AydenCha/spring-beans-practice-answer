@@ -18,7 +18,7 @@ public class NoteApplication {
         NoteService noteService = context.getBean(NoteService.class);
         Note first = noteService.create("오늘 배운 것", "Bean은 컨테이너가 관리하는 객체");
         noteService.create("내일 할 것", "생성자 주입 복습");
-        System.out.println("전체 노트 수: " + noteService.findAll().size());
+        System.out.println("[노트 목록] " + noteService.findAll().size() + "개");
         System.out.println("첫 노트 조회: " + noteService.find(first.getId()));
 
         // 2. 같은 타입을 두 번 꺼내면 같은 객체인가? (싱글톤 확인)
